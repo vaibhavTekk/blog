@@ -1,0 +1,31 @@
+{{ $film := .film }}
+{{ $page := .page }}
+{{ $directors := where $film.credits.crew "job" "Director" }}
+{{ $cinematographers := where $film.credits.crew "job" "Director of Photography" }}
+
+<div class="flex items-start gap-4">
+  {{ with $film.poster_path }}
+    <img
+      src="{{ printf "https://image.tmdb.org/t/p/w200%s" . }}"
+      alt="{{ $film.title }} poster"
+      loading="lazy"
+      class="w-[200px] h-auto"
+    >
+  {{ end }}
+
+  <div>
+    <h1 class="text-6xl font-bold">{{ $film.title | default $page.Title }}</h1>
+
+    {{ with $directors }}
+      <p>By {{ range $i, $person := . }}{{ if $i }}, {{ end }}{{ $person.name }}{{ end }}</p>
+    {{ end }}
+
+    {{ with $film.release_date }}
+      <p>{{ substr . 0 4 }}</p>
+    {{ end }}
+
+    {{ with $cinematographers }}
+      <p>Cinematography: {{ range $i, $person := . }}{{ if $i }}, {{ end }}{{ $person.name }}{{ end }}</p>
+    {{ end }}
+  </div>
+</div>

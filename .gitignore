@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Hugo output and generated files
+/public/
+/resources/_gen/
+/hugo_stats.json
+.hugo_build.lock
+
+# Node dependencies
+/node_modules/

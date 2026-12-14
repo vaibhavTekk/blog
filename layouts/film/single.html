@@ -1,0 +1,24 @@
+{{ define "main" }}
+
+{{ $apiKey := os.Getenv "HUGO_TMDB_API_KEY" }}
+{{ if not $apiKey }}
+  {{ errorf "HUGO_TMDB_API_KEY is not set" }}
+{{ end }}
+{{ $id := .Params.id }}
+{{ $url := printf "https://api.themoviedb.org/3/movie/%v?api_key=%s&append_to_response=credits" $id $apiKey }}
+{{ with try (resources.GetRemote $url) }}
+  {{ with .Err }}
+    {{ errorf "%s" . }}
+  {{ else with .Value }}
+    {{ $data := . | transform.Unmarshal }}
+    {{ partial "film-summary.html" (dict "film" $data "page" $) }}
+  {{ else }}
+    {{ errorf "Unable to get remote resource %q" $url }}
+  {{ end }}
+{{ end }}
+
+{{ .Content }}
+
+
+
+{{ end }}
